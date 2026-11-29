@@ -1,0 +1,458 @@
+{
+  "casos": [
+    {
+      "nombre": "ejemplo con cedula",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "María José",
+          "apellidos": "Ñañez Ortiz",
+          "tipoDocumento": "CC",
+          "numeroDocumento": "1036654821"
+        },
+        "codigoServicio": "WCHS",
+        "acompanante": true,
+        "observaciones": "Viaja con silla propia plegable."
+      },
+      "camposConError": []
+    },
+    {
+      "nombre": "pasaporte, apostrofo y signos en observaciones",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "Liam",
+          "apellidos": "O'Connor",
+          "tipoDocumento": "PA",
+          "numeroDocumento": "XK4827731"
+        },
+        "codigoServicio": "BLND",
+        "acompanante": false,
+        "observaciones": "Prefiere indicaciones verbales <sin perro guía>."
+      },
+      "camposConError": []
+    },
+    {
+      "nombre": "cedula de extranjeria y guion",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "Rosa Elena",
+          "apellidos": "Gómez-Patiño",
+          "tipoDocumento": "CE",
+          "numeroDocumento": "482193"
+        },
+        "codigoServicio": "WCHC",
+        "acompanante": true,
+        "observaciones": ""
+      },
+      "camposConError": []
+    },
+    {
+      "nombre": "apostrofo tipografico de tableta",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "María José",
+          "apellidos": "O’Connor",
+          "tipoDocumento": "CC",
+          "numeroDocumento": "1036654821"
+        },
+        "codigoServicio": "WCHS",
+        "acompanante": true,
+        "observaciones": "Viaja con silla propia plegable."
+      },
+      "camposConError": []
+    },
+    {
+      "nombre": "tildes descompuestas",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "José",
+          "apellidos": "Ñañez Ortiz",
+          "tipoDocumento": "CC",
+          "numeroDocumento": "1036654821"
+        },
+        "codigoServicio": "WCHS",
+        "acompanante": true,
+        "observaciones": "Viaja con silla propia plegable."
+      },
+      "camposConError": []
+    },
+    {
+      "nombre": "nombre de 60 caracteres",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "apellidos": "Ñañez Ortiz",
+          "tipoDocumento": "CC",
+          "numeroDocumento": "1036654821"
+        },
+        "codigoServicio": "WCHS",
+        "acompanante": true,
+        "observaciones": "Viaja con silla propia plegable."
+      },
+      "camposConError": []
+    },
+    {
+      "nombre": "nombre de 61 caracteres",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "apellidos": "Ñañez Ortiz",
+          "tipoDocumento": "CC",
+          "numeroDocumento": "1036654821"
+        },
+        "codigoServicio": "WCHS",
+        "acompanante": true,
+        "observaciones": "Viaja con silla propia plegable."
+      },
+      "camposConError": [
+        "pasajero.nombres"
+      ]
+    },
+    {
+      "nombre": "nombre con digitos",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "Ana2",
+          "apellidos": "Ñañez Ortiz",
+          "tipoDocumento": "CC",
+          "numeroDocumento": "1036654821"
+        },
+        "codigoServicio": "WCHS",
+        "acompanante": true,
+        "observaciones": "Viaja con silla propia plegable."
+      },
+      "camposConError": [
+        "pasajero.nombres"
+      ]
+    },
+    {
+      "nombre": "nombre en blanco",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "   ",
+          "apellidos": "Ñañez Ortiz",
+          "tipoDocumento": "CC",
+          "numeroDocumento": "1036654821"
+        },
+        "codigoServicio": "WCHS",
+        "acompanante": true,
+        "observaciones": "Viaja con silla propia plegable."
+      },
+      "camposConError": [
+        "pasajero.nombres"
+      ]
+    },
+    {
+      "nombre": "apellido solo con guion",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "María José",
+          "apellidos": "-",
+          "tipoDocumento": "CC",
+          "numeroDocumento": "1036654821"
+        },
+        "codigoServicio": "WCHS",
+        "acompanante": true,
+        "observaciones": "Viaja con silla propia plegable."
+      },
+      "camposConError": [
+        "pasajero.apellidos"
+      ]
+    },
+    {
+      "nombre": "sin pasajero",
+      "solicitud": {
+        "codigoServicio": "WCHR",
+        "acompanante": false
+      },
+      "camposConError": [
+        "pasajero.nombres",
+        "pasajero.apellidos",
+        "pasajero.tipoDocumento",
+        "pasajero.numeroDocumento"
+      ]
+    },
+    {
+      "nombre": "cedula de 6 digitos",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "María José",
+          "apellidos": "Ñañez Ortiz",
+          "tipoDocumento": "CC",
+          "numeroDocumento": "123456"
+        },
+        "codigoServicio": "WCHS",
+        "acompanante": true,
+        "observaciones": "Viaja con silla propia plegable."
+      },
+      "camposConError": []
+    },
+    {
+      "nombre": "cedula de 5 digitos",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "María José",
+          "apellidos": "Ñañez Ortiz",
+          "tipoDocumento": "CC",
+          "numeroDocumento": "12345"
+        },
+        "codigoServicio": "WCHS",
+        "acompanante": true,
+        "observaciones": "Viaja con silla propia plegable."
+      },
+      "camposConError": [
+        "pasajero.numeroDocumento"
+      ]
+    },
+    {
+      "nombre": "cedula de 11 digitos",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "María José",
+          "apellidos": "Ñañez Ortiz",
+          "tipoDocumento": "CC",
+          "numeroDocumento": "12345678901"
+        },
+        "codigoServicio": "WCHS",
+        "acompanante": true,
+        "observaciones": "Viaja con silla propia plegable."
+      },
+      "camposConError": [
+        "pasajero.numeroDocumento"
+      ]
+    },
+    {
+      "nombre": "cedula con puntos",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "María José",
+          "apellidos": "Ñañez Ortiz",
+          "tipoDocumento": "CC",
+          "numeroDocumento": "1.036.654.821"
+        },
+        "codigoServicio": "WCHS",
+        "acompanante": true,
+        "observaciones": "Viaja con silla propia plegable."
+      },
+      "camposConError": [
+        "pasajero.numeroDocumento"
+      ]
+    },
+    {
+      "nombre": "cedula con salto de linea final",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "María José",
+          "apellidos": "Ñañez Ortiz",
+          "tipoDocumento": "CC",
+          "numeroDocumento": "1036654821\n"
+        },
+        "codigoServicio": "WCHS",
+        "acompanante": true,
+        "observaciones": "Viaja con silla propia plegable."
+      },
+      "camposConError": [
+        "pasajero.numeroDocumento"
+      ]
+    },
+    {
+      "nombre": "cedula con digitos no latinos",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "María José",
+          "apellidos": "Ñañez Ortiz",
+          "tipoDocumento": "CC",
+          "numeroDocumento": "١٢٣٤٥٦"
+        },
+        "codigoServicio": "WCHS",
+        "acompanante": true,
+        "observaciones": "Viaja con silla propia plegable."
+      },
+      "camposConError": [
+        "pasajero.numeroDocumento"
+      ]
+    },
+    {
+      "nombre": "extranjeria de 8 digitos",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "María José",
+          "apellidos": "Ñañez Ortiz",
+          "tipoDocumento": "CE",
+          "numeroDocumento": "12345678"
+        },
+        "codigoServicio": "WCHS",
+        "acompanante": true,
+        "observaciones": "Viaja con silla propia plegable."
+      },
+      "camposConError": [
+        "pasajero.numeroDocumento"
+      ]
+    },
+    {
+      "nombre": "pasaporte en minusculas",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "María José",
+          "apellidos": "Ñañez Ortiz",
+          "tipoDocumento": "PA",
+          "numeroDocumento": "xk4827731"
+        },
+        "codigoServicio": "WCHS",
+        "acompanante": true,
+        "observaciones": "Viaja con silla propia plegable."
+      },
+      "camposConError": [
+        "pasajero.numeroDocumento"
+      ]
+    },
+    {
+      "nombre": "pasaporte de 10 caracteres",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "María José",
+          "apellidos": "Ñañez Ortiz",
+          "tipoDocumento": "PA",
+          "numeroDocumento": "XK48277310"
+        },
+        "codigoServicio": "WCHS",
+        "acompanante": true,
+        "observaciones": "Viaja con silla propia plegable."
+      },
+      "camposConError": [
+        "pasajero.numeroDocumento"
+      ]
+    },
+    {
+      "nombre": "tipo de documento desconocido",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "María José",
+          "apellidos": "Ñañez Ortiz",
+          "tipoDocumento": "TI",
+          "numeroDocumento": "1036654821"
+        },
+        "codigoServicio": "WCHS",
+        "acompanante": true,
+        "observaciones": "Viaja con silla propia plegable."
+      },
+      "camposConError": [
+        "pasajero.tipoDocumento"
+      ]
+    },
+    {
+      "nombre": "tipo de documento numerico",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "María José",
+          "apellidos": "Ñañez Ortiz",
+          "tipoDocumento": "0",
+          "numeroDocumento": "1036654821"
+        },
+        "codigoServicio": "WCHS",
+        "acompanante": true,
+        "observaciones": "Viaja con silla propia plegable."
+      },
+      "camposConError": [
+        "pasajero.tipoDocumento"
+      ]
+    },
+    {
+      "nombre": "sin numero de documento",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "María José",
+          "apellidos": "Ñañez Ortiz",
+          "tipoDocumento": "CC",
+          "numeroDocumento": ""
+        },
+        "codigoServicio": "WCHS",
+        "acompanante": true,
+        "observaciones": "Viaja con silla propia plegable."
+      },
+      "camposConError": [
+        "pasajero.numeroDocumento"
+      ]
+    },
+    {
+      "nombre": "servicio desconocido",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "María José",
+          "apellidos": "Ñañez Ortiz",
+          "tipoDocumento": "CC",
+          "numeroDocumento": "1036654821"
+        },
+        "codigoServicio": "WCHX",
+        "acompanante": true,
+        "observaciones": "Viaja con silla propia plegable."
+      },
+      "camposConError": [
+        "codigoServicio"
+      ]
+    },
+    {
+      "nombre": "sin acompanante",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "María José",
+          "apellidos": "Ñañez Ortiz",
+          "tipoDocumento": "CC",
+          "numeroDocumento": "1036654821"
+        },
+        "codigoServicio": "WCHS",
+        "acompanante": null,
+        "observaciones": "Viaja con silla propia plegable."
+      },
+      "camposConError": [
+        "acompanante"
+      ]
+    },
+    {
+      "nombre": "observaciones de 200 caracteres",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "María José",
+          "apellidos": "Ñañez Ortiz",
+          "tipoDocumento": "CC",
+          "numeroDocumento": "1036654821"
+        },
+        "codigoServicio": "WCHS",
+        "acompanante": true,
+        "observaciones": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "camposConError": []
+    },
+    {
+      "nombre": "observaciones de 201 caracteres",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "María José",
+          "apellidos": "Ñañez Ortiz",
+          "tipoDocumento": "CC",
+          "numeroDocumento": "1036654821"
+        },
+        "codigoServicio": "WCHS",
+        "acompanante": true,
+        "observaciones": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "camposConError": [
+        "observaciones"
+      ]
+    },
+    {
+      "nombre": "sin observaciones",
+      "solicitud": {
+        "pasajero": {
+          "nombres": "María José",
+          "apellidos": "Ñañez Ortiz",
+          "tipoDocumento": "CC",
+          "numeroDocumento": "1036654821"
+        },
+        "codigoServicio": "WCHS",
+        "acompanante": true,
+        "observaciones": null
+      },
+      "camposConError": []
+    }
+  ]
+}
