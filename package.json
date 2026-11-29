@@ -1,0 +1,9 @@
+{
+  "devDependencies": {
+    "axe-core": "^4.14.1"
+  },
+  "scripts": {
+    "start": "ng serve --proxy-config proxy.conf.json",
+    "test": "ng test --no-watch"
+  }
+}
