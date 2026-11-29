@@ -1,0 +1,118 @@
+<section aria-labelledby="titulo-formulario">
+  <h2 id="titulo-formulario">Registrar solicitud del vuelo {{ vuelo() }}</h2>
+  <p class="ayuda">Todos los campos son obligatorios, excepto las observaciones.</p>
+
+  <div role="status">
+    @if (aviso(); as a) {
+      <p class="aviso aviso-{{ a.tipo }}">{{ a.texto }}</p>
+    }
+  </div>
+
+  <form [formRoot]="formulario">
+    <fieldset>
+      <legend>Pasajero</legend>
+      <div class="rejilla">
+        @let nombres = formulario.pasajero.nombres();
+        <div class="campo">
+          <label for="nombres">Nombres</label>
+          <input id="nombres" [formField]="formulario.pasajero.nombres" autocomplete="off" spellcheck="false"
+            aria-required="true" [attr.aria-invalid]="conError(nombres)"
+            [attr.aria-describedby]="conError(nombres) ? 'nombres-error' : null" />
+          @if (conError(nombres)) {
+            <p id="nombres-error" class="error">{{ mensaje(nombres) }}</p>
+          }
+        </div>
+
+        @let apellidos = formulario.pasajero.apellidos();
+        <div class="campo">
+          <label for="apellidos">Apellidos</label>
+          <input id="apellidos" [formField]="formulario.pasajero.apellidos" autocomplete="off" spellcheck="false"
+            aria-required="true" [attr.aria-invalid]="conError(apellidos)"
+            [attr.aria-describedby]="conError(apellidos) ? 'apellidos-error' : null" />
+          @if (conError(apellidos)) {
+            <p id="apellidos-error" class="error">{{ mensaje(apellidos) }}</p>
+          }
+        </div>
+
+        @let tipo = formulario.pasajero.tipoDocumento();
+        <div class="campo">
+          <label for="tipoDocumento">Tipo de documento</label>
+          <select id="tipoDocumento" [formField]="formulario.pasajero.tipoDocumento" aria-required="true"
+            [attr.aria-invalid]="conError(tipo)" [attr.aria-describedby]="conError(tipo) ? 'tipoDocumento-error' : null">
+            <option value="">Seleccione</option>
+            @for (t of tipos; track t.codigo) {
+              <option [value]="t.codigo">{{ t.nombre }} ({{ t.codigo }})</option>
+            }
+          </select>
+          @if (conError(tipo)) {
+            <p id="tipoDocumento-error" class="error">{{ mensaje(tipo) }}</p>
+          }
+        </div>
+
+        @let numero = formulario.pasajero.numeroDocumento();
+        <div class="campo">
+          <label for="numeroDocumento">Número de documento</label>
+          <input id="numeroDocumento" [formField]="formulario.pasajero.numeroDocumento" autocomplete="off"
+            spellcheck="false" autocapitalize="characters" aria-required="true" [attr.aria-invalid]="conError(numero)"
+            [attr.aria-describedby]="conError(numero) ? 'numeroDocumento-error' : null" />
+          @if (conError(numero)) {
+            <p id="numeroDocumento-error" class="error">{{ mensaje(numero) }}</p>
+          }
+        </div>
+      </div>
+    </fieldset>
+
+    @let servicio = formulario.codigoServicio();
+    <div class="campo">
+      <label for="codigoServicio">Servicio requerido</label>
+      <select id="codigoServicio" [formField]="formulario.codigoServicio" aria-required="true"
+        [attr.aria-invalid]="conError(servicio)" [attr.aria-describedby]="conError(servicio) ? 'codigoServicio-error' : null">
+        <option value="">Seleccione</option>
+        @for (s of servicios; track s.codigo) {
+          <option [value]="s.codigo">{{ s.codigo }}: {{ s.nombre }}</option>
+        }
+      </select>
+      @if (conError(servicio)) {
+        <p id="codigoServicio-error" class="error">{{ mensaje(servicio) }}</p>
+      }
+    </div>
+
+    @let acompanante = formulario.acompanante();
+    <fieldset>
+      <legend>¿Viaja con acompañante?</legend>
+      <label class="opcion">
+        <input id="acompanante-si" type="radio" value="si" [formField]="formulario.acompanante"
+          [attr.aria-describedby]="conError(acompanante) ? 'acompanante-error' : null" />
+        Sí
+      </label>
+      <label class="opcion">
+        <input id="acompanante-no" type="radio" value="no" [formField]="formulario.acompanante"
+          [attr.aria-describedby]="conError(acompanante) ? 'acompanante-error' : null" />
+        No
+      </label>
+      @if (conError(acompanante)) {
+        <p id="acompanante-error" class="error">{{ mensaje(acompanante) }}</p>
+      }
+    </fieldset>
+
+    @let observaciones = formulario.observaciones();
+    <div class="campo">
+      <label for="observaciones">Observaciones (opcional)</label>
+      <textarea id="observaciones" rows="3" [formField]="formulario.observaciones" autocomplete="off" spellcheck="false"
+        [attr.aria-invalid]="conError(observaciones)"
+        [attr.aria-describedby]="'observaciones-ayuda' + (conError(observaciones) ? ' observaciones-error' : '')"></textarea>
+      <p id="observaciones-ayuda" class="ayuda">{{ datos().observaciones.length }} de {{ maximoObservaciones }} caracteres</p>
+      @if (conError(observaciones)) {
+        <p id="observaciones-error" class="error">{{ mensaje(observaciones) }}</p>
+      }
+    </div>
+
+    <div class="acciones">
+      <!-- aria-disabled y no disabled: el botón no pierde el foco mientras se envía. -->
+      <button type="submit" [attr.aria-disabled]="formulario().submitting()">
+        {{ formulario().submitting() ? 'Guardando…' : 'Guardar' }}
+      </button>
+      <button type="button" class="secundario" (click)="descartar()">Descartar</button>
+    </div>
+  </form>
+</section>

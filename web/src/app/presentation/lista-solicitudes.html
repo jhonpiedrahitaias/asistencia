@@ -1,0 +1,56 @@
+<section aria-labelledby="titulo-lista">
+  <h2 id="titulo-lista">Solicitudes del vuelo {{ vuelo() }}</h2>
+
+  <div class="acciones">
+    <button type="button" class="secundario" (click)="actualizar()">Actualizar ahora</button>
+    <button type="button" class="secundario" (click)="alternarPausa()">
+      {{ pausada() ? 'Reanudar actualización automática' : 'Pausar actualización automática' }}
+    </button>
+    @if (actualizadaEn(); as hora) {
+      <span>Actualizada a las {{ hora | date: 'HH:mm:ss' : '-0500' }}</span>
+    }
+  </div>
+
+  <p class="visualmente-oculto" role="status">{{ anuncio() }}</p>
+
+  @if (error()) {
+    <p class="aviso aviso-error" role="alert">{{ error() }}</p>
+  }
+
+  @if (elementos().length) {
+    <div class="tabla" tabindex="0" role="region" aria-label="Tabla de solicitudes">
+      <table>
+        <caption>{{ elementos().length }} solicitudes, la más reciente primero</caption>
+        <thead>
+          <tr>
+            <th scope="col">Solicitud</th>
+            <th scope="col">Pasajero</th>
+            <th scope="col">Servicio</th>
+            <th scope="col">Acompañante</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Observaciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (s of elementos(); track s.id) {
+            <tr>
+              <th scope="row">{{ s.id }}<br /><small>{{ s.registradaEn | date: 'dd/MM HH:mm' : '-0500' }}</small></th>
+              <td>{{ s.pasajero.nombreCompleto }}<br /><small>{{ s.pasajero.documentoEnmascarado }}</small></td>
+              <td>{{ s.codigoServicio }}</td>
+              <td>{{ s.acompanante ? 'Sí' : 'No' }}</td>
+              <td>
+                <span class="estado" [class.estado-tarde]="s.estado !== 'CONFIRMADA'">
+                  {{ s.estado === 'CONFIRMADA' ? 'Confirmada' : 'Mejor esfuerzo' }}
+                </span>
+              </td>
+              <!-- Interpolación: el texto se muestra tal cual y nunca se interpreta como HTML. -->
+              <td class="observaciones">{{ s.observaciones }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else if (actualizadaEn() && !error()) {
+    <p>Este vuelo aún no tiene solicitudes.</p>
+  }
+</section>
