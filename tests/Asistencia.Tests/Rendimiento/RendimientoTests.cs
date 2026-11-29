@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Text.Json;
 using Asistencia.Tests.Api;
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
@@ -20,7 +21,9 @@ public sealed class ColeccionRendimiento
 
 /// <summary>
 /// Sección 6: consulta de 412 solicitudes en p95 ≤ 300 ms con 14 tabletas; registro en p95 ≤ 400 ms.
-/// Peor caso: las 14 piden sin pausa (en operación es una vez cada 5 s). Usa Kestrel real en esta máquina.
+/// Usa un servidor Kestrel real en esta máquina y no mide el calentamiento.
+/// Consulta: las 14 piden sin pausa (en operación es una vez cada 5 s).
+/// Registro: las 14 consultan y registran cada 0,5 s (10 veces el ritmo de consulta real).
 /// </summary>
 [Collection(ColeccionRendimiento.Nombre)]
 [Trait("Categoria", "Rendimiento")]
@@ -34,7 +37,12 @@ public sealed class RendimientoTests(ITestOutputHelper salida)
     {
         using var api = new ApiFactory { SolicitudesSinteticas = 412 };
         using var navegador = Iniciar(api);
-        await navegador.GetByteArrayAsync(Ruta); // calentamiento
+        // Calentamiento (no se mide): compila el código y prepara los hilos para 14 peticiones a la vez.
+        await Medir(Tabletas, repeticiones: 2, async (_, _) => await navegador.GetByteArrayAsync(Ruta));
+        using (var lista = JsonDocument.Parse(await navegador.GetByteArrayAsync(Ruta)))
+        {
+            Assert.Equal(412, lista.RootElement.GetProperty("elementos").GetArrayLength());
+        }
 
         var tiempos = await Medir(Tabletas, repeticiones: 20, async (_, _) =>
             await navegador.GetByteArrayAsync(Ruta));
@@ -46,10 +54,11 @@ public sealed class RendimientoTests(ITestOutputHelper salida)
     }
 
     [Fact]
-    public async Task El_registro_cumple_el_p95()
+    public async Task El_registro_cumple_el_p95_mientras_las_tabletas_consultan()
     {
         using var api = new ApiFactory { SolicitudesSinteticas = 412 };
         using var navegador = Iniciar(api);
+        var ritmo = TimeSpan.FromMilliseconds(500);
 
         async Task Registrar(int tableta, int i)
         {
@@ -69,13 +78,37 @@ public sealed class RendimientoTests(ITestOutputHelper salida)
             Assert.Equal(HttpStatusCode.Created, respuesta.StatusCode);
         }
 
-        // Calentamiento (no se mide): la primera petición paga la compilación del código.
+        // Calentamiento (no se mide): una tanda de registros y de consultas.
         await Medir(Tabletas, repeticiones: 1, (tableta, _) => Registrar(tableta, 99));
+        await Medir(Tabletas, repeticiones: 1, async (_, _) => await navegador.GetByteArrayAsync(Ruta));
 
-        var tiempos = await Medir(Tabletas, repeticiones: 10, Registrar);
+        using var fin = new CancellationTokenSource();
+        var consultas = Task.WhenAll(Enumerable.Range(0, Tabletas)
+            .Select(tableta => Consultar(navegador, ritmo * tableta / Tabletas, ritmo, fin.Token)));
 
-        Informar("POST de registro", tiempos, "documentos distintos");
+        var tiempos = await Medir(Tabletas, repeticiones: 10, Registrar, ritmo);
+
+        await fin.CancelAsync();
+        await consultas;
+        Informar("POST de registro", tiempos, "con las 14 tabletas consultando");
         Assert.True(Percentil(tiempos, 0.95) <= 400, "El p95 del registro supera 400 ms.");
+    }
+
+    private static async Task Consultar(HttpClient navegador, TimeSpan desfase, TimeSpan ritmo, CancellationToken fin)
+    {
+        try
+        {
+            await Task.Delay(desfase, fin);
+            while (!fin.IsCancellationRequested)
+            {
+                await navegador.GetByteArrayAsync(Ruta, fin);
+                await Task.Delay(ritmo, fin);
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // Terminó la medición.
+        }
     }
 
     private static HttpClient Iniciar(ApiFactory api)
@@ -112,16 +145,23 @@ public sealed class RendimientoTests(ITestOutputHelper salida)
         return (await cliente.GetByteArrayAsync(Ruta)).Length;
     }
 
-    private static async Task<double[]> Medir(int concurrencia, int repeticiones, Func<int, int, Task> operacion)
+    // Cada tableta repite la operación; con ritmo, empiezan escalonadas y esperan entre una y otra.
+    private static async Task<double[]> Medir(
+        int concurrencia,
+        int repeticiones,
+        Func<int, int, Task> operacion,
+        TimeSpan ritmo = default)
     {
         var tiempos = new ConcurrentBag<double>();
         await Task.WhenAll(Enumerable.Range(0, concurrencia).Select(async tableta =>
         {
+            await Task.Delay(ritmo * tableta / concurrencia);
             for (var i = 0; i < repeticiones; i++)
             {
                 var cronometro = Stopwatch.StartNew();
                 await operacion(tableta, i);
                 tiempos.Add(cronometro.Elapsed.TotalMilliseconds);
+                await Task.Delay(ritmo);
             }
         }));
 

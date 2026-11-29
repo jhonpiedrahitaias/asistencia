@@ -29,6 +29,11 @@ public static partial class ReglasPasajero
     public static string NormalizarNombre(string? valor)
     {
         var texto = (valor ?? string.Empty).Trim().Replace('’', '\'');
+        if (texto.Length > NombreMaximo * 4)
+        {
+            return string.Empty; // Ni se normaliza: con texto hostil muy largo es costosísimo.
+        }
+
         try
         {
             return texto.Normalize(NormalizationForm.FormC);

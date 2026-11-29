@@ -90,9 +90,11 @@ public sealed class TokenFijoHandler(
 
 public static class UsuarioActual
 {
-    // Un rol desconocido se trata como agente sin aerolínea: no puede operar ningún vuelo.
+    // La aerolínea solo se entrega al rol de agente: un rol desconocido no puede operar ningún vuelo.
     public static Usuario AUsuario(this ClaimsPrincipal principal) => new(
         principal.Identity?.Name ?? string.Empty,
         principal.IsInRole(Roles.Coordinador) ? Rol.Coordinador : Rol.AgenteAerolinea,
-        principal.FindFirstValue(TokenFijoHandler.ClaimAerolinea));
+        principal.IsInRole(Roles.AgenteAerolinea)
+            ? principal.FindFirstValue(TokenFijoHandler.ClaimAerolinea)
+            : null);
 }
