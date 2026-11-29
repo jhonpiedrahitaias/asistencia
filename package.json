@@ -1,9 +1,9 @@
 {
-  "devDependencies": {
-    "axe-core": "^4.14.1"
-  },
+  "name": "asistencia",
+  "private": true,
   "scripts": {
-    "start": "ng serve --proxy-config proxy.conf.json",
-    "test": "ng test --no-watch"
+    "test": "dotnet test && npm --prefix web test",
+    "api": "dotnet run --project src/Asistencia.Api",
+    "web": "npm --prefix web start"
   }
 }

@@ -1,20 +1,30 @@
 # Asistencia a pasajeros — corte vertical
 
-API para registrar y consultar las solicitudes de asistencia de un vuelo, en .NET 10 con arquitectura hexagonal y SQLite.
+Registro y consulta de solicitudes de asistencia por vuelo: API en .NET 10 (hexagonal, SQLite) e interfaz en Angular 22.
 
 ## Requisitos
 
 - SDK de .NET 10 (`dotnet --version` muestra `10.0.x`)
+- Node.js 22.22.3 o superior (línea 22), o 24.15.0 o superior
 - Git
 
 ## Instalar y ejecutar
 
 ```powershell
 dotnet tool restore
-dotnet run --project src/Asistencia.Api
+npm --prefix web install
 ```
 
-La API queda en `http://localhost:5080`. En desarrollo, al arrancar crea la base `src/Asistencia.Api/asistencia.db`, aplica las migraciones y, si está vacía, siembra los vuelos de ejemplo y 412 solicitudes sintéticas en AN8120.
+En dos terminales, desde la raíz:
+
+```powershell
+npm run api    # API en http://localhost:5080
+npm run web    # interfaz en http://localhost:4200
+```
+
+Abra `http://localhost:4200`, escriba el token del agente y consulte el vuelo `AN8120`.
+
+En desarrollo, al arrancar crea la base `src/Asistencia.Api/asistencia.db`, aplica las migraciones y, si está vacía, siembra los vuelos de ejemplo y 412 solicitudes sintéticas en AN8120.
 
 Las horas de los vuelos son relativas al momento de sembrar. Para sembrar de nuevo con la hora actual (con la API detenida):
 
@@ -68,6 +78,7 @@ Errores: `{"codigo": "...", "mensaje": "...", "campos": [{"campo": "pasajero.num
 | 403 | `SIN_PERMISO` | el coordinador registra, o el vuelo es de otra aerolínea |
 | 404 | `VUELO_NO_EXISTE` | |
 | 409 | `SOLICITUD_DUPLICADA` | ya existe ese pasajero y servicio en el vuelo, con datos distintos (extensión) |
+| 413 | `VALIDACION` | cuerpo de más de 16 KB |
 | 422 | `VUELO_CERRADO` | el vuelo salió |
 | 500 | `ERROR_INTERNO` | sin detalles internos (extensión) |
 
@@ -75,11 +86,13 @@ Reenvíos: repetir un `POST` idéntico devuelve `201` con la solicitud original 
 
 ## Pruebas
 
-Todas, con un solo comando:
+Todas (servidor y cliente), con un solo comando desde la raíz:
 
 ```powershell
-dotnet test
+npm test
 ```
+
+Incluye la validación compartida en las dos capas, la revisión de accesibilidad con axe (WCAG 2.2 AA, sin contraste de color, que se revisa en el navegador) y la medición de rendimiento.
 
 Medición de rendimiento con las cifras a la vista (p95 con 412 solicitudes y 14 clientes simultáneos):
 
@@ -95,6 +108,10 @@ src/Asistencia.Application     casos de uso y puertos
 src/Asistencia.Infrastructure  adaptador de salida: EF Core + SQLite, migraciones y semilla
 src/Asistencia.Api             adaptador de entrada: HTTP, autenticación y errores
 tests/Asistencia.Tests         dominio, validación compartida, API, privacidad y rendimiento
+web/src/app/domain             modelo, reglas y puertos de la pantalla
+web/src/app/application        casos de uso: turno, registro y seguimiento
+web/src/app/infrastructure     adaptadores: HTTP, almacenamiento y autenticación
+web/src/app/presentation       componentes
 contratos/                     casos de validación que comparten servidor y cliente
 ```
 
